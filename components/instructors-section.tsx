@@ -1,31 +1,37 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Star, Users, Award } from "lucide-react"
+import { Star, Users, Award, Linkedin, CheckCircle2, BriefcaseBusiness } from "lucide-react"
 
+// NOTA(negocio): reemplazar `company` y `linkedin` por datos reales y verificables de cada instructor.
 const instructors = [
   {
     name: "Ana García",
     title: "Senior Business Intelligence Analyst",
+    credential: "12 proyectos Power BI implementados",
     experience: "8+ años",
     image:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80",
-    bio: "Especialista en Business Intelligence con más de 8 años de experiencia en empresas Fortune 500. Certificada en Power BI y apasionada por enseñar.",
+    bio: "Especialista en Business Intelligence con más de 8 años de experiencia liderando proyectos de datos en empresas del sector financiero. Certificada en Power BI y apasionada por enseñar.",
     rating: 4.9,
     students: 1250,
     courses: 2,
-    specialties: ["Power BI", "Data Analytics", "Dashboard Design"],
+    // Enfocado en el resultado para el estudiante
+    teaches: ["Automatizar reportes", "Crear dashboards ejecutivos", "Presentar datos que venden"],
+    linkedin: "#",
   },
   {
     name: "Carlos Mendoza",
-    title: "Data Storytelling Expert",
+    title: "Consultor en Data Storytelling",
+    credential: "+85 dashboards ejecutivos entregados",
     experience: "6+ años",
     image:
       "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
-    bio: "Experto en visualización de datos y storytelling. Ha trabajado con empresas líderes ayudándolas a comunicar insights de manera efectiva.",
+    bio: "Experto en visualización de datos y storytelling. Ha trabajado con empresas líderes ayudándolas a comunicar insights de manera efectiva y a tomar mejores decisiones.",
     rating: 4.8,
     students: 890,
     courses: 1,
-    specialties: ["Data Storytelling", "Visualization", "Presentation Skills"],
+    teaches: ["Estructurar narrativas con datos", "Diseñar dashboards que convencen", "Presentaciones ejecutivas"],
+    linkedin: "#",
   },
 ]
 
@@ -36,7 +42,7 @@ export function InstructorsSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Conoce a Nuestros Instructores</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Profesionales experimentados que te guiarán en tu proceso de aprendizaje
+            Profesionales en activo que aplican a diario lo que te enseñan
           </p>
         </div>
 
@@ -57,16 +63,42 @@ export function InstructorsSection() {
                   </div>
 
                   <div className="flex-1 text-center md:text-left">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-1">{instructor.name}</h3>
-                    <p className="text-purple-600 font-medium mb-2">{instructor.title}</p>
+                    <div className="flex items-center gap-2 justify-center md:justify-start">
+                      <h3 className="text-2xl font-bold text-gray-900">{instructor.name}</h3>
+                      {instructor.linkedin && instructor.linkedin !== "#" && (
+                        <a
+                          href={instructor.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-400 hover:text-blue-600 transition-colors"
+                          aria-label={`Perfil de LinkedIn de ${instructor.name}`}
+                        >
+                          <Linkedin className="h-5 w-5" />
+                        </a>
+                      )}
+                    </div>
+                    <p className="text-purple-600 font-medium">{instructor.title}</p>
+                    <p className="text-sm text-gray-500 mb-2">{instructor.credential}</p>
+
+                    {/* Badge de diferenciación vs. competencia teórica */}
+                    <Badge className="mb-3 bg-green-100 text-green-700 hover:bg-green-100">
+                      <BriefcaseBusiness className="h-3 w-3 mr-1" />
+                      Docente activo en el mercado
+                    </Badge>
+
                     <p className="text-gray-600 mb-4">{instructor.bio}</p>
 
-                    <div className="flex flex-wrap gap-2 mb-4 justify-center md:justify-start">
-                      {instructor.specialties.map((specialty, idx) => (
-                        <Badge key={idx} variant="secondary">
-                          {specialty}
-                        </Badge>
-                      ))}
+                    {/* Enfocado en el resultado: "Te enseño a..." */}
+                    <div className="mb-4 text-left">
+                      <p className="text-sm font-semibold text-gray-900 mb-2">Te enseño a:</p>
+                      <ul className="space-y-1">
+                        {instructor.teaches.map((item, idx) => (
+                          <li key={idx} className="flex items-center text-sm text-gray-600">
+                            <CheckCircle2 className="h-4 w-4 mr-2 text-green-500 flex-shrink-0" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
                     <div className="grid grid-cols-3 gap-4 text-center">

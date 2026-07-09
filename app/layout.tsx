@@ -9,10 +9,18 @@ import { WhatsAppFloat } from "@/components/whatsapp-float"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Kognodemy - Aprendizaje para todos",
+  title: "Kognodemy | Cursos de Power BI con casos reales de empresas peruanas",
   description:
-    "Transforma tu carrera profesional con nuestros cursos especializados en Business Intelligence. Metodología práctica con casos reales.",
-    generator: 'v0.app'
+    "Domina Power BI y Business Intelligence con cursos 90% prácticos, casos reales de empresas peruanas y certificado a nombre de la nación. Aplica desde la semana 1. Garantía de 7 días.",
+  keywords: [
+    "curso Power BI Perú",
+    "Business Intelligence",
+    "Data Storytelling",
+    "análisis de datos",
+    "certificado a nombre de la nación",
+    "dashboards",
+  ],
+  generator: "v0.app",
 }
 
 export default function RootLayout({

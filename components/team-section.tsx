@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card"
-import { Linkedin, Twitter, Mail } from "lucide-react"
+import { Linkedin, Twitter, Mail, BriefcaseBusiness } from "lucide-react"
 
 const teamMembers = [
   {
@@ -52,6 +52,10 @@ export function TeamSection() {
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Profesionales apasionados comprometidos con tu éxito educativo
           </p>
+          <div className="inline-flex items-center gap-2 mt-4 bg-green-100 text-green-700 rounded-full px-4 py-1.5 text-sm font-medium">
+            <BriefcaseBusiness className="h-4 w-4" />
+            Equipo activo en el mercado • No solo enseñamos, aplicamos
+          </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">

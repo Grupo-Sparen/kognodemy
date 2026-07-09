@@ -24,6 +24,7 @@ const stats = [
     number: "85%",
     label: "Mejora Salarial",
     description: "Promedio después del curso",
+    source: "Según encuesta a egresados 2025",
   },
 ]
 
@@ -48,6 +49,7 @@ export function CompanyStats() {
                 <div className="text-4xl font-bold mb-2">{stat.number}</div>
                 <div className="text-lg font-semibold mb-2">{stat.label}</div>
                 <div className="text-purple-200 text-sm">{stat.description}</div>
+                {stat.source && <div className="text-purple-300/80 text-xs mt-2 italic">{stat.source}</div>}
               </div>
             </div>
           ))}

@@ -1,16 +1,18 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Star, Users, Award } from "lucide-react"
+import { Star, Users, Award, Linkedin, BriefcaseBusiness } from "lucide-react"
 
 interface InstructorProfileProps {
   instructor: {
     name: string
     title: string
+    credential?: string
     experience: string
     image: string
     bio: string
     rating: number
     students: number
+    linkedin?: string
   }
 }
 
@@ -34,8 +36,29 @@ export function InstructorProfile({ instructor }: InstructorProfileProps) {
           </div>
 
           <div className="flex-1 text-center md:text-left">
-            <h3 className="text-xl font-bold text-gray-900 mb-1">{instructor.name}</h3>
-            <p className="text-purple-600 font-medium mb-2">{instructor.title}</p>
+            <div className="flex items-center gap-2 justify-center md:justify-start">
+              <h3 className="text-xl font-bold text-gray-900">{instructor.name}</h3>
+              {instructor.linkedin && instructor.linkedin !== "#" && (
+                <a
+                  href={instructor.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-blue-600 transition-colors"
+                  aria-label={`Perfil de LinkedIn de ${instructor.name}`}
+                >
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              )}
+            </div>
+            <p className="text-purple-600 font-medium">{instructor.title}</p>
+            {instructor.credential && <p className="text-sm text-gray-500 mb-2">{instructor.credential}</p>}
+
+            {/* Diferenciación vs. competencia teórica */}
+            <Badge className="mb-3 bg-green-100 text-green-700 hover:bg-green-100">
+              <BriefcaseBusiness className="h-3 w-3 mr-1" />
+              Docente activo en el mercado
+            </Badge>
+
             <p className="text-gray-600 mb-4">{instructor.bio}</p>
 
             <div className="flex gap-4 justify-center md:justify-start text-sm">

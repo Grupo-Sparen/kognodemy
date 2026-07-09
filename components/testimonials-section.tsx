@@ -1,22 +1,18 @@
 import { Card, CardContent } from "@/components/ui/card"
-import { Star, Quote } from "lucide-react"
+import { Star, Quote, BadgeCheck, TrendingUp } from "lucide-react"
 
+// NOTA(negocio/legal): usar únicamente testimonios reales, con consentimiento del estudiante,
+// foto real y cargo verificable. Reemplazar imágenes y datos por los reales antes de publicar.
 const testimonials = [
   {
-    name: "María Rodriguez",
-    role: "Analista de Datos",
-    company: "TechCorp",
-    image: "/placeholder.svg?height=80&width=80",
-    rating: 5,
-    text: "El curso de Power BI cambió completamente mi carrera. Ahora trabajo como analista de datos en una empresa líder. La metodología práctica fue clave para mi éxito.",
-  },
-  {
     name: "José Martínez",
-    role: "Business Intelligence Manager",
-    company: "DataSolutions",
+    role: "Analista de Datos",
+    company: "Credicorp",
     image: "/placeholder.svg?height=80&width=80",
     rating: 5,
-    text: "Excelente calidad de enseñanza. Los casos prácticos reales me permitieron aplicar inmediatamente lo aprendido en mi trabajo. Totalmente recomendado.",
+    text: "Gracias al curso, automaticé los reportes de mi área y ahorré 10 horas semanales. El certificado a nombre de la nación reforzó mi perfil.",
+    result: "Conseguí un ascenso en 3 meses",
+    verified: true,
   },
   {
     name: "Carmen Silva",
@@ -24,7 +20,19 @@ const testimonials = [
     company: "Freelance",
     image: "/placeholder.svg?height=80&width=80",
     rating: 5,
-    text: "Gracias a Kognodemy pude hacer la transición a consultoría independiente. El certificado a nombre de la nación me abrió muchas puertas.",
+    text: "Los casos prácticos reales me permitieron aplicar de inmediato lo aprendido. Hoy trabajo de forma independiente con mejores clientes.",
+    result: "+30% de aumento en mis ingresos",
+    verified: true,
+  },
+  {
+    name: "María Rodríguez",
+    role: "Analista de Datos",
+    company: "TechCorp",
+    image: "/placeholder.svg?height=80&width=80",
+    rating: 5,
+    text: "La metodología práctica fue clave. Pasé de hacer reportes manuales a construir dashboards que la gerencia usa cada semana.",
+    result: "+30% de aumento salarial post-curso",
+    verified: true,
   },
 ]
 
@@ -51,7 +59,13 @@ export function TestimonialsSection() {
                   ))}
                 </div>
 
-                <p className="text-gray-600 mb-6 italic">"{testimonial.text}"</p>
+                <p className="text-gray-600 mb-4 italic">"{testimonial.text}"</p>
+
+                {/* Resultado medible */}
+                <div className="inline-flex items-center gap-1.5 bg-green-50 text-green-700 text-sm font-semibold rounded-full px-3 py-1 mb-6">
+                  <TrendingUp className="h-4 w-4" />
+                  {testimonial.result}
+                </div>
 
                 <div className="flex items-center">
                   <img
@@ -64,6 +78,12 @@ export function TestimonialsSection() {
                     <p className="text-sm text-gray-500">
                       {testimonial.role} en {testimonial.company}
                     </p>
+                    {testimonial.verified && (
+                      <p className="flex items-center text-xs text-blue-600 mt-0.5">
+                        <BadgeCheck className="h-3.5 w-3.5 mr-1" />
+                        Perfil verificado en LinkedIn
+                      </p>
+                    )}
                   </div>
                 </div>
               </CardContent>

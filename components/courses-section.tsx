@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { CourseCard } from "@/components/course-card"
+import { NEXT_GROUP_DATE } from "@/lib/promo"
 
 const featuredCourses = [
   {
@@ -8,25 +9,29 @@ const featuredCourses = [
     title: "Analítica de Datos con Power BI",
     description:
       "Domina el análisis de datos empresariales con Power BI. Aprende a crear dashboards interactivos y reportes profesionales.",
+    benefit: "Automatiza reportes en 4 semanas",
     duration: "24 horas",
     level: "Intermedio",
-    price: 299,
+    price: 280,
     image: "/images/business-intelligence-hero.webp",
     features: [
-      "Casos prácticos reales",
+      "Casos prácticos reales de empresas peruanas",
       "Certificado a nombre de la nación",
+      "Mentoría 1:1 incluida",
       "90% práctico",
-      "Metodología Learning by Doing",
     ],
     instructor: "Ana García",
     rating: 4.8,
     students: 156,
+    nextGroup: NEXT_GROUP_DATE,
+    popular: true,
   },
   {
     id: 2,
     title: "Data Storytelling con Power BI",
     description:
       "Aprende a contar historias convincentes con tus datos. Transforma información compleja en narrativas visuales impactantes.",
+    benefit: "Comunica insights que generen acción",
     duration: "24 horas",
     level: "Avanzado",
     price: 349,
@@ -41,6 +46,7 @@ const featuredCourses = [
     instructor: "Carlos Mendoza",
     rating: 4.9,
     students: 89,
+    nextGroup: NEXT_GROUP_DATE,
   },
 ]
 

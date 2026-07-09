@@ -1,4 +1,8 @@
+import Link from "next/link"
 import { CourseCard } from "@/components/course-card"
+import { LeadMagnet } from "@/components/lead-magnet"
+import { BarChart3, MessageSquareQuote, ShieldCheck, Award, Headphones, ArrowRight } from "lucide-react"
+import { NEXT_GROUP_DATE } from "@/lib/promo"
 
 const courses = [
   {
@@ -6,25 +10,29 @@ const courses = [
     title: "Analítica de Datos con Power BI",
     description:
       "Domina el análisis de datos empresariales con Power BI. Aprende a crear dashboards interactivos y reportes profesionales.",
+    benefit: "Automatiza reportes en 4 semanas",
     duration: "24 horas",
     level: "Intermedio",
-    price: 299,
+    price: 280,
     image: "/images/business-intelligence-hero.webp",
     features: [
-      "Casos prácticos reales",
+      "Casos prácticos reales de empresas peruanas",
       "Certificado a nombre de la nación",
+      "Mentoría 1:1 incluida",
       "90% práctico",
-      "Metodología Learning by Doing",
     ],
     instructor: "Ana García",
     rating: 4.8,
     students: 156,
+    nextGroup: NEXT_GROUP_DATE,
+    popular: true,
   },
   {
     id: 2,
     title: "Data Storytelling con Power BI",
     description:
       "Aprende a contar historias convincentes con tus datos. Transforma información compleja en narrativas visuales impactantes.",
+    benefit: "Comunica insights que generen acción",
     duration: "24 horas",
     level: "Avanzado",
     price: 349,
@@ -39,6 +47,7 @@ const courses = [
     instructor: "Carlos Mendoza",
     rating: 4.9,
     students: 89,
+    nextGroup: NEXT_GROUP_DATE,
   },
 ]
 
@@ -64,10 +73,60 @@ export default function CoursesPage() {
           </div>
         </div>
 
+        {/* Guía de decisión: ¿Cuál es para ti? */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">¿Cuál es para ti?</h2>
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <Link
+              href="/course/1"
+              className="group bg-white rounded-xl p-6 shadow-sm hover:shadow-lg border border-transparent hover:border-purple-200 transition-all"
+            >
+              <BarChart3 className="h-8 w-8 text-purple-600 mb-3" />
+              <p className="text-gray-500 text-sm mb-1">Si quieres dominar el análisis de datos</p>
+              <p className="text-lg font-bold text-gray-900 flex items-center">
+                → Power BI
+                <ArrowRight className="h-4 w-4 ml-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              </p>
+            </Link>
+            <Link
+              href="/course/2"
+              className="group bg-white rounded-xl p-6 shadow-sm hover:shadow-lg border border-transparent hover:border-purple-200 transition-all"
+            >
+              <MessageSquareQuote className="h-8 w-8 text-pink-600 mb-3" />
+              <p className="text-gray-500 text-sm mb-1">Si quieres comunicar insights con impacto</p>
+              <p className="text-lg font-bold text-gray-900 flex items-center">
+                → Data Storytelling
+                <ArrowRight className="h-4 w-4 ml-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              </p>
+            </Link>
+          </div>
+        </div>
+
         <div className="grid md:grid-cols-2 gap-8">
           {courses.map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}
+        </div>
+
+        {/* Trust badges */}
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-10 text-sm text-gray-600">
+          <span className="flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-green-600" />
+            Pago seguro
+          </span>
+          <span className="flex items-center gap-2">
+            <Award className="h-5 w-5 text-purple-600" />
+            Certificado oficial
+          </span>
+          <span className="flex items-center gap-2">
+            <Headphones className="h-5 w-5 text-pink-600" />
+            Soporte post-curso
+          </span>
+        </div>
+
+        {/* Lead magnet para quienes aún no están listos para comprar */}
+        <div className="mt-16 max-w-5xl mx-auto">
+          <LeadMagnet />
         </div>
       </div>
     </div>

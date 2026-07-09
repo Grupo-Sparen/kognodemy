@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge"
-import { Clock, Users, Star, Award, Play } from "lucide-react"
+import { Clock, Users, Star, Award, Play, CheckCircle2, RefreshCw } from "lucide-react"
 
 interface CourseDetailsProps {
   course: {
@@ -10,12 +10,15 @@ interface CourseDetailsProps {
     level: string
     price: number
     originalPrice?: number
+    contentRevision?: string
     image: string
     rating: number
     students: number
     reviews: number
   }
 }
+
+const trustBadges = ["Certificado oficial", "90% práctico", "Acceso de por vida"]
 
 export function CourseDetails({ course }: CourseDetailsProps) {
   return (
@@ -24,10 +27,28 @@ export function CourseDetails({ course }: CourseDetailsProps) {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <div className="space-y-4">
-              <Badge className="bg-yellow-500 text-black">Curso Destacado</Badge>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-yellow-500 text-black">Curso Destacado</Badge>
+                {course.contentRevision && (
+                  <Badge className="bg-white/15 text-white hover:bg-white/15">
+                    <RefreshCw className="h-3 w-3 mr-1" />
+                    Contenido revisado: {course.contentRevision}
+                  </Badge>
+                )}
+              </div>
               <h1 className="text-4xl md:text-5xl font-bold leading-tight">{course.title}</h1>
               <p className="text-xl text-purple-100">{course.description}</p>
               <p className="text-purple-200">{course.longDescription}</p>
+            </div>
+
+            {/* Trust badges inmediatos */}
+            <div className="flex flex-wrap gap-4">
+              {trustBadges.map((badge) => (
+                <span key={badge} className="flex items-center text-sm font-medium">
+                  <CheckCircle2 className="h-4 w-4 mr-1.5 text-green-400" />
+                  {badge}
+                </span>
+              ))}
             </div>
 
             <div className="flex flex-wrap gap-6 text-sm">

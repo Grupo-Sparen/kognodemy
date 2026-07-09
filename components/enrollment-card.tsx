@@ -4,7 +4,9 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { CheckCircle, Clock, Users, Award, CreditCard, Shield } from "lucide-react"
+import { CheckCircle, Clock, Users, Award, CreditCard, Shield, ShieldCheck, MessageCircle } from "lucide-react"
+import { openWhatsApp } from "@/lib/whatsapp"
+import { PROMO_DEADLINE, VACANCIES_LEFT } from "@/lib/promo"
 
 interface EnrollmentCardProps {
   course: {
@@ -19,13 +21,20 @@ interface EnrollmentCardProps {
 }
 
 export function EnrollmentCard({ course }: EnrollmentCardProps) {
-  const [isEnrolling, setIsEnrolling] = useState(false)
+  const [isEnrolling] = useState(false)
 
   const handleEnrollment = () => {
-    const phoneNumber = "51999999999" // Fictitious Peru phone number
-    const message = `Hola! Estoy interesado en inscribirme al curso "${course.title}". Me gustaría recibir más información sobre el proceso de inscripción y formas de pago. ¡Gracias!`
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
-    window.open(whatsappUrl, "_blank")
+    openWhatsApp(
+      `¡Hola! Quiero comenzar mi inscripción al curso "${course.title}". ¿Me indican el proceso y las formas de pago?`,
+      "enrollment_card_primary",
+    )
+  }
+
+  const handleAdvisor = () => {
+    openWhatsApp(
+      `¡Hola! Tengo algunas dudas sobre el curso "${course.title}" antes de inscribirme. ¿Me pueden asesorar?`,
+      "enrollment_card_advisor",
+    )
   }
 
   return (
@@ -34,19 +43,41 @@ export function EnrollmentCard({ course }: EnrollmentCardProps) {
         <CardTitle className="text-center">
           <div className="text-3xl font-bold text-gray-900 mb-2">S/.{course.price}</div>
           {course.originalPrice && <div className="text-lg text-gray-500 line-through">S/.{course.originalPrice}</div>}
+          {/* Badge de flexibilidad de pago */}
+          <Badge variant="secondary" className="mt-2 font-normal bg-purple-50 text-purple-700">
+            <CreditCard className="h-3 w-3 mr-1" />
+            Pago en 2 cuotas sin intereses
+          </Badge>
         </CardTitle>
       </CardHeader>
 
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-4">
         <Button
           onClick={handleEnrollment}
           disabled={isEnrolling}
-          className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-lg py-3"
+          className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-base py-6 h-auto whitespace-normal leading-snug"
         >
-          {isEnrolling ? "Procesando..." : "Inscribirse Ahora"}
+          {isEnrolling ? "Procesando..." : "Comenzar mi transformación → Acceso inmediato"}
         </Button>
 
-        <div className="text-center text-sm text-gray-500">
+        {/* Reducción de riesgo bajo el CTA */}
+        <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
+          <ShieldCheck className="h-4 w-4 text-green-600" />
+          <span>Garantía: 7 días o te devolvemos tu inversión</span>
+        </div>
+
+        {/* WhatsApp como CTA alternativo */}
+        <Button variant="outline" onClick={handleAdvisor} className="w-full">
+          <MessageCircle className="h-4 w-4 mr-2 text-green-600" />
+          ¿Dudas antes de inscribirte? Habla con un asesor →
+        </Button>
+
+        {/* Prueba social final */}
+        <p className="text-center text-sm text-gray-500">
+          Únete a {course.students} profesionales que ya transformaron su carrera
+        </p>
+
+        <div className="text-center text-sm text-gray-500 border-t pt-4">
           <div className="flex items-center justify-center space-x-2 mb-2">
             <Shield className="h-4 w-4" />
             <span>Pago 100% seguro</span>
@@ -95,9 +126,11 @@ export function EnrollmentCard({ course }: EnrollmentCardProps) {
           </div>
         </div>
 
+        {/* Urgencia específica y creíble */}
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
           <div className="text-sm text-yellow-800">
-            <strong>¡Oferta limitada!</strong> Precio especial válido por tiempo limitado.
+            <strong>¡Oferta limitada!</strong> Precio especial válido hasta el {PROMO_DEADLINE} • Solo {VACANCIES_LEFT}{" "}
+            vacantes.
           </div>
         </div>
       </CardContent>
